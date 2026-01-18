@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    font-weight: 500;
+  }
+  
+  code, pre {
+    @apply font-mono;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+  
+  /* Remove number input spinners */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-cta hover:bg-primary text-white font-semibold px-4 py-2 rounded-md transition-colors duration-200 cursor-pointer;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary hover:bg-secondary/80 text-text font-semibold px-4 py-2 rounded-md transition-colors duration-200 cursor-pointer border border-border;
+  }
+  
+  .card {
+    @apply bg-secondary border border-border rounded-lg p-4 transition-all duration-200;
+  }
+  
+  .card-hover {
+    @apply card hover:border-primary cursor-pointer;
+  }
+  
+  .input {
+    @apply bg-bg border border-border rounded-md px-3 py-2 text-text placeholder:text-text/50 focus:outline-none focus:border-primary transition-colors font-medium;
+  }
+  
+  /* Fix for select/dropdown elements */
+  select.input,
+  select {
+    @apply bg-bg border border-border rounded-md px-3 py-2 text-text focus:outline-none focus:border-primary transition-colors font-medium;
+    color-scheme: dark;
+    background-color: #0F172A !important;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23F1F5F9'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+  }
+  
+  select option {
+    @apply bg-bg text-text font-medium;
+    background-color: #0F172A !important;
+  }
+}
